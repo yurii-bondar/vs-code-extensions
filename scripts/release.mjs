@@ -14,13 +14,13 @@
 //   builds and verifies the artifact, then commits `chore(release): <tag> [skip ci]` and tags it, as semantic-release
 //   does, so the next run (or CI, once turned back on) starts from there. Nothing is pushed or published.
 //
-// Claudestrator and its JetBrains plugin moved to their own repo (github.com/yurii-bondar/claudestrator), with their
-// tags and a release script of their own.
+// Claudestrator with its JetBrains plugin (github.com/yurii-bondar/claudestrator) and Go to Project
+// (github.com/appstead/go-to-project) moved to their own repos, with their tags and release scripts of their own.
 //
 // Usage (from the repo root): node scripts/release.mjs [build|test] [--only <target>] [--dry-run] [--force]
 //   build      build and verify what is due (the default)
 //   test       typecheck, lint and every test of each extension due first, then build
-//   --only     one target: scriptor, personify, claude-ctx-man or go-to-project
+//   --only     one target: scriptor, personify or claude-ctx-man
 //   --dry-run  build and verify, then put the version files back: no commit, no tag
 //   --force    build a target with nothing due at its last released version (no commit, no tag)
 import { spawnSync } from 'node:child_process';
@@ -53,7 +53,6 @@ const TARGETS = {
   scriptor: extension('scriptor', 'Scriptor', ['extension/dist/media/app.js']),
   personify: extension('personify', 'Personify', ['extension/dist/media/main.js']),
   'claude-ctx-man': extension('claude-ctx-man', 'Claude Ctx Man', ['extension/dist/statusline/render.js']),
-  'go-to-project': extension('go-to-project', 'Go to Project'),
 };
 
 // ---------- command line ----------
