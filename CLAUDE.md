@@ -1,18 +1,17 @@
 # vs-code-extensions
 
-Monorepo of three VS Code extensions, each a self-contained folder with its own `package.json`, `release.config.cjs`, README and LICENSE:
+Monorepo of two VS Code extensions, each a self-contained folder with its own `package.json`, `release.config.cjs`, README and LICENSE:
 
 | Folder | Extension | Notes |
 |---|---|---|
 | `personify/` | Personify | settings panel (hotkeys, colors, fonts, syntax); settings and keybindings logic in `src/core/`, catalog in `src/catalog/`, webview in `media/main.ts` |
 | `claude-ctx-man/` | Claude Ctx Man | accounts/sessions tree, statusline (`src/`, `statusline/`) |
-| `scriptor/` | Scriptor | script launcher: groups of `.sh`/`.js`/`.py` scripts run in a terminal; pure logic in `src/core/`, dashboard webview in `media/` |
 
-Claudestrator (the VS Code extension and its JetBrains plugin) moved to its own repo, `github.com/yurii-bondar/claudestrator`, with its history and release tags. So did Go to Project: `github.com/appstead/go-to-project`.
+Claudestrator (the VS Code extension and its JetBrains plugin) moved to its own repo, `github.com/yurii-bondar/claudestrator`, with its history and release tags. So did Go to Project (`github.com/appstead/go-to-project`) and Scriptor (`github.com/appstead/scriptor`).
 
 The root `package.json` is release tooling only (semantic-release + `semantic-release-monorepo`). It has no app code.
 
-**Current state.** All three extensions are TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`): host code in `extension.ts` and `src/`, webview scripts in `media/*.ts` (plain scripts with their own `tsconfig.webview.json`), tests in `test/`. Compiler options live in the root `tsconfig.base.json`; each extension's `tsconfig.json` extends it and sets only `outDir`, `rootDir`, `include` and `exclude` (paths in a config resolve against the file that sets them, so they cannot move to the base). Build output goes to `dist/` (git-ignored, `main` is `./dist/extension.js`). In each: `npm run build`, `npm run typecheck`, `npm run lint`, `npm test` (builds, then `node --test dist/test/*.test.js`).
+**Current state.** Both extensions are TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`): host code in `extension.ts` and `src/`, webview scripts in `media/*.ts` (plain scripts with their own `tsconfig.webview.json`), tests in `test/`. Compiler options live in the root `tsconfig.base.json`; each extension's `tsconfig.json` extends it and sets only `outDir`, `rootDir`, `include` and `exclude` (paths in a config resolve against the file that sets them, so they cannot move to the base). Build output goes to `dist/` (git-ignored, `main` is `./dist/extension.js`). In each: `npm run build`, `npm run typecheck`, `npm run lint`, `npm test` (builds, then `node --test dist/test/*.test.js`).
 
 `claude-ctx-man/statusline/render.ts` is special: Install copies its compiled `dist/statusline/render.js` to `~/.ctx-man/statusline.js`, where Claude Code runs it alone. It must stay one self-contained file that loads only Node's own modules; its imports from `statusline/types.ts` are `import type` (erased).
 
@@ -47,7 +46,7 @@ Hold every change to `typescript.md` and `principles.md`:
 
 The rules the migration followed, kept for reference.
 
-1. **Per-extension migration**, one extension per PR, matching the release model. Order: `go-to-project` (smallest, has tests) → `personify` → `claude-ctx-man` → `claudestrator`. Done: all of them (`scriptor` was written in TypeScript from the start; `go-to-project` and `claudestrator` have since moved to their own repos).
+1. **Per-extension migration**, one extension per PR, matching the release model. Order: `go-to-project` (smallest, has tests) → `personify` → `claude-ctx-man` → `claudestrator`. Done: all of them (`scriptor` was written in TypeScript from the start; `go-to-project`, `claudestrator` and `scriptor` have since moved to their own repos).
 2. **`tsconfig`**: `strict: true`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` (required by `typescript.md`), `noImplicitReturns`, target matching the VS Code engine's Node (check `engines.vscode`). Prefer one shared `tsconfig.base.json` at the root that each extension extends.
 3. **Types**: `@types/vscode` pinned to the same range as `engines.vscode`. `@types/node`.
 4. **No `any`.** Type JSON from disk, hook payloads and webview messages as `unknown` and narrow them at the boundary. Webview messages are a discriminated union with an exhaustive `switch` and a `never` default.

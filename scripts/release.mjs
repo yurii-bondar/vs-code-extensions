@@ -3,7 +3,7 @@
 // (release.config.base.cjs), while releases are made by hand:
 //
 // - The last release of each is its git tag: `<folder>-v<version>` (semantic-release-monorepo's name, e.g.
-//   `scriptor-v0.1.0`). A target with no tag yet is skipped: tag the commit its published version was built from once.
+//   `personify-v0.2.0`). A target with no tag yet is skipped: tag the commit its published version was built from once.
 // - The commits since then that touch its folders decide the next version, read by semantic-release's own commit
 //   analyzer with the conventionalcommits preset: `feat` → minor, `fix`/`perf` → patch, `!` or `BREAKING CHANGE` → major,
 //   `refactor`/`test`/`docs`/`chore`/`ci`/`build`/`style` → no release.
@@ -14,13 +14,14 @@
 //   builds and verifies the artifact, then commits `chore(release): <tag> [skip ci]` and tags it, as semantic-release
 //   does, so the next run (or CI, once turned back on) starts from there. Nothing is pushed or published.
 //
-// Claudestrator with its JetBrains plugin (github.com/yurii-bondar/claudestrator) and Go to Project
-// (github.com/appstead/go-to-project) moved to their own repos, with their tags and release scripts of their own.
+// Claudestrator with its JetBrains plugin (github.com/yurii-bondar/claudestrator), Go to Project
+// (github.com/appstead/go-to-project) and Scriptor (github.com/appstead/scriptor) moved to their own repos, with
+// their tags and release scripts of their own.
 //
 // Usage (from the repo root): node scripts/release.mjs [build|test] [--only <target>] [--dry-run] [--force]
 //   build      build and verify what is due (the default)
 //   test       typecheck, lint and every test of each extension due first, then build
-//   --only     one target: scriptor, personify or claude-ctx-man
+//   --only     one target: personify or claude-ctx-man
 //   --dry-run  build and verify, then put the version files back: no commit, no tag
 //   --force    build a target with nothing due at its last released version (no commit, no tag)
 import { spawnSync } from 'node:child_process';
@@ -50,7 +51,6 @@ const extension = (dir, label, ships = []) => ({
 });
 
 const TARGETS = {
-  scriptor: extension('scriptor', 'Scriptor', ['extension/dist/media/app.js']),
   personify: extension('personify', 'Personify', ['extension/dist/media/main.js']),
   'claude-ctx-man': extension('claude-ctx-man', 'Claude Ctx Man', ['extension/dist/statusline/render.js']),
 };
