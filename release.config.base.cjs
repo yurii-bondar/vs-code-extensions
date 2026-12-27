@@ -3,7 +3,7 @@
 // and semantic-release runs from inside that folder (see .github/workflows/release.yml).
 //
 // semantic-release-monorepo keeps only the commits that touch the current folder
-// and tags releases as `<package name>-v<version>`, e.g. `personify-v1.2.0`.
+// and tags releases as `<package name>-v<version>`, e.g. `claude-ctx-man-v1.2.0`.
 module.exports = {
   extends: 'semantic-release-monorepo',
   branches: ['main'],
